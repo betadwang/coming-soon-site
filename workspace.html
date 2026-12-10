@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta name="theme-color" content="#fafafb"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeneSwing — Clip workspace</title>
+<style>
+:root{--ink:#222922;--muted:#596459;--line:#cbd0c2;--paper:#f6f6ee;--accent:#def68b}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header,main,footer{max-width:1180px;margin:auto;padding-inline:clamp(20px,5vw,64px)}
+nav{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px}
+.brand{font-size:24px;font-weight:750;letter-spacing:-1.6px}.mark{display:inline-flex;gap:3px;vertical-align:middle;margin-right:8px;transform:skew(-15deg)}.mark i{width:6px;height:23px;background:#34432a}.mark i:nth-child(2){height:16px;align-self:center}
+nav a.brand{margin:0;text-decoration:none;font-size:24px}nav a{margin-left:auto;color:inherit;font-size:14px}a{text-underline-offset:4px}
+.intro{margin:34px 0 28px}.kicker,dt,.sequence{font:650 11px/1.6 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+h1{font:normal clamp(40px,5vw,69px)/1.05 Georgia,serif;letter-spacing:-.055em;margin:8px 0 12px}p{margin:0;color:var(--muted)}h2,h3{line-height:1.25}
+.workspace{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fffef8}
+.monitor{background:#222922;color:#edf1e5;padding:18px 24px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;min-width:0}
+.monitor-top,.caption{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}.monitor-top{color:#c4cfbd}.signal{color:var(--accent)}
+video{width:100%;height:clamp(320px,45vh,480px);object-fit:contain;background:#151a16;border-radius:6px}
+.caption{font-size:13px;color:#c4cfbd}.caption strong{color:white;overflow-wrap:anywhere}
+.controls{padding:clamp(22px,3.2vw,44px);align-self:center;min-width:0}
+.controls h2{font-size:28px;letter-spacing:-.045em;margin:8px 0}.controls p{font-size:14px}.buttons{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:16px 0}
+button,summary{font:inherit;cursor:pointer}button{border-radius:7px;border:1px solid var(--line);padding:10px 15px;background:transparent;color:inherit;font-size:14px;font-weight:650}button:hover{border-color:#495640}button:disabled{opacity:.5;cursor:default}.primary{background:var(--accent);border-color:#bcd575}.rule{border:0;border-top:1px solid var(--line);margin:23px 0}
+dl{display:flex;gap:28px;margin:15px 0 0}dt{color:var(--muted)}dd{margin:3px 0 0;font-size:14px}
+#notice{margin-top:9px}.result{margin-top:12px;background:#eff4e4;border-radius:8px;padding:15px}.result strong{display:block;margin-bottom:4px}
+details{border-bottom:1px solid var(--line);padding:22px 0}summary{font-weight:650}details p{max-width:780px;margin-top:12px}
+footer{font-size:12px;color:var(--muted);padding-block:22px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #65862b;outline-offset:3px}
+@media(max-width:720px){.workspace{grid-template-columns:1fr}.intro{margin-top:24px}nav{height:60px}.monitor{padding:14px}video{height:310px}}
+</style><link rel="stylesheet" href="studio.css"></head>
+<body class="studio"><a class="skip" href="#main">Skip to content</a><header><nav><a class="brand" href="./" aria-label="GeneSwing home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>GeneSwing</a><a href="#guide" id="guideLink">Workflow guide</a></nav></header>
+<main id="main"><section class="intro"><span class="kicker">Clip workspace</span><h1>Prepare your next clip.</h1><p>Select a video, review the cut, and explore how a draft reaches TikTok.</p></section>
+<section class="workspace" aria-label="Clip workspace"><div class="monitor"><div class="monitor-top sequence"><span>Preview monitor</span><span class="signal">●</span></div><video id="player" controls playsinline preload="metadata" poster="assets/after-hours.jpg" src="assets/after-hours.mp4" aria-label="Selected clip preview"></video><div class="caption"><strong id="filename">After Hours</strong><span id="source">Sample clip</span></div></div>
+<div class="controls"><span class="sequence">01 / Select &amp; review</span><h2>Your video</h2><p>Play the sample or choose a clip from your device.</p>
+<div class="buttons"><button id="choose">Choose video</button><button id="sample" hidden>Use sample</button><input aria-label="Choose a video file" name="video" id="picker" type="file" accept="video/*" hidden></div>
+<dl><div><dt>Duration</dt><dd id="duration">—</dd></div><div><dt>Resolution</dt><dd id="resolution">—</dd></div></dl><p id="notice" role="status"></p>
+<hr class="rule"><span class="sequence">02 / TikTok handoff</span><h2>Send to drafts</h2><label class="destination"><input id="confirmed" name="destination-confirmed" type="checkbox"><span>Confirm destination <strong>Demo account</strong></span></label><p>This simulation keeps your video on this device.</p>
+<div class="buttons"><button class="primary" id="simulate" disabled>Simulate upload →</button></div>
+<div id="result" class="result" role="status" hidden><strong>Demo complete</strong><p>In a connected account, open the upload notification in TikTok’s inbox to review, edit, and decide whether to post. No video was sent.</p></div>
+</div></section>
+<details id="guide"><summary>How the workflow works</summary><p>Our operations team prepares short drama clips for the accounts we manage. Use the player to check the cut and sound. In the intended integration, the account holder authorizes TikTok access and confirms the transfer. Final edits and posting happen in the TikTok app.</p></details></main>
+<footer>GeneSwing · <a href="guide.html">Workflow Guide</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+<script>
+const get = id => document.getElementById(id);
+const player = get('player');
+let localUrl;
+function selectClip(file) {
+  player.pause();
+  get('confirmed').checked = false;
+  if (localUrl) URL.revokeObjectURL(localUrl);
+  localUrl = file ? URL.createObjectURL(file) : null;
+  player.poster = file ? '' : 'assets/after-hours.jpg';
+  get('filename').textContent = file ? file.name : 'After Hours';
+  get('source').textContent = file ? 'Local file' : 'Sample clip';
+  get('sample').hidden = !file;
+  get('result').hidden = true;
+  get('simulate').disabled = true;
+  get('resolution').textContent = get('duration').textContent = '—';
+  get('notice').textContent = '';
+  player.src = localUrl || 'assets/after-hours.mp4';
+}
+function showMetadata() {
+  if (!player.videoWidth) return;
+  get('resolution').textContent = player.videoWidth + ' × ' + player.videoHeight;
+  const seconds = Math.floor(player.duration);
+  get('duration').textContent = Number.isFinite(seconds) ? Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0') : 'Unknown';
+  get('simulate').disabled = !get('confirmed').checked;
+}
+player.addEventListener('loadedmetadata', showMetadata);
+if (player.readyState >= 1) showMetadata();
+player.addEventListener('error', () => {
+  get('simulate').disabled = true;
+  get('result').hidden = true;
+  get('notice').textContent = 'This video could not be played. Choose a browser-compatible MP4.';
+});
+get('confirmed').onchange = () => {
+  get('simulate').disabled = !get('confirmed').checked || !player.videoWidth || !!player.error;
+  get('result').hidden = true;
+};
+get('choose').onclick = () => get('picker').click();
+get('picker').onchange = event => {
+  const file = event.target.files[0];
+  if (file) selectClip(file);
+  event.target.value = '';
+};
+get('sample').onclick = () => selectClip(null);
+get('simulate').onclick = () => { get('result').hidden = false; };
+get('guideLink').onclick = () => { get('guide').open = true; };
+</script></body></html>
