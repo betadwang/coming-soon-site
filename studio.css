@@ -36,3 +36,5 @@ footer a:hover{color:#534bc3}#demo,#guide,#main{scroll-margin-top:24px}
 .document header,.document main,.document footer{max-width:900px;margin:auto;padding:24px}
 .document header{display:flex;justify-content:space-between;border-bottom:1px solid #dedfe4}.document a{color:#534bc3}
 .document h1{font-size:42px;letter-spacing:-.04em}.document h2{font-size:23px;margin:28px 0 8px}.document p{color:#595b66}
+
+.app-logo{border-radius:8px;vertical-align:middle;flex-shrink:0}.legal-brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}.brand .app-logo{margin-right:8px}
